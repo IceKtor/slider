@@ -1,0 +1,145 @@
+        /* Основной контейнер слайдера */
+        .slider {
+            width: 300px; /* Фиксированная ширина слайдера */
+            overflow: hidden; /* Обрезаем всё, что выходит за границы контейнера */
+            position: relative; /* Позволяет корректно позиционировать кнопки */
+            text-align: center; /* Центрируем текст внутри */
+        }
+
+        /* Контейнер всех слайдов */
+        .slides {
+            display: flex; /* Размещаем слайды в одну линию */
+            transition: transform 0.5s ease-in-out; /* Плавная анимация при смене слайдов */
+        }
+
+        /* Каждый отдельный слайд */
+        .slide {
+            width: 100%; /* Слайды занимают всю ширину контейнера */
+            flex-shrink: 0; /* Запрещаем уменьшение размера слайдов */
+            position: relative; /* Позволяет позиционировать подписи внутри слайдов */
+        }
+
+        /* Стили для изображений */
+        .slide img {
+            width: 100%; /* Картинка растягивается на всю ширину слайда */
+            display: block; /* Убираем возможные пробелы вокруг изображений */
+        }
+
+        /* Подпись к слайду */
+        .caption {
+            position: absolute; /* Размещаем поверх изображения */
+            bottom: 10px; /* Отступ от нижнего края */
+            left: 50%; /* Выравниваем по центру */
+            transform: translateX(-50%); /* Центрируем по горизонтали */
+            background: rgba(0, 0, 0, 0.6); /* Полупрозрачный тёмный фон для читаемости */
+            color: white; /* Белый текст */
+            padding: 5px 10px; /* Внутренние отступы */
+            font-size: 14px; /* Размер шрифта */
+            border-radius: 5px; /* Закругляем углы */
+        }
+
+        /* Кнопки «Назад» и «Вперёд» */
+        .prev, .next {
+            position: absolute; /* Позволяет разместить поверх слайдов */
+            top: 50%; /* Размещаем по центру вертикали */
+            transform: translateY(-50%); /* Смещаем вверх на 50% высоты кнопки */
+            background: rgba(0, 0, 0, 0.5); /* Полупрозрачный фон */
+            color: white; /* Белый текст */
+            border: none; /* Убираем границы */
+            padding: 10px; /* Внутренние отступы */
+            cursor: pointer; /* Изменяем курсор на указатель */
+            font-size: 18px; /* Размер шрифта */
+            font-weight: bold; /* Делаем текст жирным */
+            z-index: 2; /* Размещаем кнопки выше всех элементов */
+        }
+
+        /* Позиционируем кнопку «Назад» слева */
+        .prev {
+            left: 10px;
+        }
+
+        /* Позиционируем кнопку «Вперёд» справа */
+        .next {
+            right: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .slider {
+                max-width: 100%; /* Растягиваем слайдер на всю ширину экрана */
+            }
+
+            .prev, .next {
+                padding: 5px; /* Уменьшаем размер кнопок */
+                font-size: 14px; /* Делаем шрифт поменьше */
+            }
+
+            .caption {
+                font-size: 12px; /* Уменьшаем текст подписи */
+                padding: 3px 6px; /* Уменьшаем отступы */
+            }
+        }
+
+                    .text {
+            position: fixed;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+            color: white;
+            text-shadow: -3px -3px 0 #000,
+                          0px -3px 0 #000,
+                          3px -3px 0 #000,
+                          3px 0px 0 #000,
+                          3px 3px 0 #000,
+                          0px 3px 0 #000,
+                          -3px 3px 0 #000,
+                          -3px 0px 0 #000;
+        }
+
+        .buttons-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-button {
+            padding: 20px 40px;
+            font-size: 18px;
+            border: 2px solid #333;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            min-width: 120px;
+        }
+
+        .nav-button:hover {
+            background-color: #333;
+            color: white;
+        }
+
+        .nav-button:active {
+            transform: scale(0.95);
+        }
+
+        .center {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 1000;
+            color: white;
+            text-shadow: -3px -3px 0 #000,
+                          0px -3px 0 #000,
+                          3px -3px 0 #000,
+                          3px 0px 0 #000,
+                          3px 3px 0 #000,
+                          0px 3px 0 #000,
+                          -3px 3px 0 #000,
+                          -3px 0px 0 #000;
+        }
